@@ -1,0 +1,48 @@
+import { Link } from 'react-router-dom'
+import { BUSINESS, waLink } from '../config'
+import { SERVICES } from '../data'
+
+export default function Footer() {
+  return (
+    <footer className="footer">
+      <div className="footer-glow" />
+      <div className="container footer-grid">
+        <div>
+          <div className="brand brand--footer">
+            <img src="/logo.jpg" alt="" />
+            <span><b>Make My Events</b><small>{BUSINESS.city}</small></span>
+          </div>
+          <p className="muted">Wedding planning, surprise events, pooja decors, plate decorations, saree-function themes and flower jewellery — crafted with love in {BUSINESS.city}.</p>
+          <p className="script">{BUSINESS.tagline}</p>
+        </div>
+        <div>
+          <h4>Services</h4>
+          <ul>{SERVICES.map((s) => <li key={s.id}><Link to="/services">{s.title}</Link></li>)}</ul>
+        </div>
+        <div>
+          <h4>Company</h4>
+          <ul>
+            <li><Link to="/about">About us</Link></li>
+            <li><Link to="/surprises">Surprise events</Link></li>
+            <li><Link to="/themes">Saree themes</Link></li>
+            <li><Link to="/gallery">Gallery</Link></li>
+            <li><Link to="/contact">Contact & FAQ</Link></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Reach us</h4>
+          <ul>
+            {BUSINESS.phones.map((p) => <li key={p}><a href={`tel:${p}`}>📞 {p}</a></li>)}
+            <li><a href={waLink()} target="_blank" rel="noreferrer">💬 WhatsApp</a></li>
+            <li><a href={BUSINESS.instagram} target="_blank" rel="noreferrer">📸 {BUSINESS.instagramHandle}</a></li>
+            <li>📍 {BUSINESS.area}</li>
+          </ul>
+        </div>
+      </div>
+      <div className="container footer-bottom">
+        <span>© {new Date().getFullYear()} Make My Events, {BUSINESS.city}. All rights reserved.</span>
+        <Link to="/admin" className="admin-link">Admin</Link>
+      </div>
+    </footer>
+  )
+}
