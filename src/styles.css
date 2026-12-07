@@ -1209,3 +1209,48 @@ html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *
   .hero-inner { flex: none; }
   .hero-stats-wrap { margin-top: 44px; }
 }
+
+/* ═════════ Navbar · white fade behind logo + clear glass elsewhere ═════════ */
+[data-theme="light"] .nav-shell,
+[data-theme="light"] .nav--scrolled .nav-shell {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.97) 0px, rgba(255,255,255,.9) 150px,
+    rgba(255,255,255,.42) 270px, rgba(255,255,255,.3) 100%);
+  border: 1px solid rgba(255,255,255,.7);
+  -webkit-backdrop-filter: blur(22px) saturate(180%); backdrop-filter: blur(22px) saturate(180%);
+}
+[data-theme="light"] .nav--over-dark .nav-shell {
+  background: linear-gradient(90deg,
+    rgba(255,255,255,.96) 0px, rgba(255,255,255,.86) 140px,
+    rgba(255,255,255,.14) 285px, rgba(255,255,255,.07) 100%);
+  border: 1px solid rgba(255,255,255,.3);
+  -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.35), 0 18px 40px -22px rgba(0,0,0,.6);
+}
+[data-theme="light"] .nav--over-dark .nav-shell::after { background: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,0) 60%); }
+[data-theme="light"] .nav--over-dark .burger span { background: #fff; }
+[data-theme="light"] .nav--over-dark .burger { background: rgba(255,255,255,.14); border-color: rgba(255,255,255,.35); }
+@media (max-width: 700px) {
+  [data-theme="light"] .nav-shell, [data-theme="light"] .nav--scrolled .nav-shell {
+    background: linear-gradient(90deg, rgba(255,255,255,.97) 0px, rgba(255,255,255,.9) 112px, rgba(255,255,255,.42) 200px, rgba(255,255,255,.3) 100%);
+  }
+  [data-theme="light"] .nav--over-dark .nav-shell {
+    background: linear-gradient(90deg, rgba(255,255,255,.96) 0px, rgba(255,255,255,.86) 105px, rgba(255,255,255,.14) 205px, rgba(255,255,255,.07) 100%);
+  }
+}
+/* softer, shorter white fade behind the logo */
+[data-theme="light"] .nav-shell,
+[data-theme="light"] .nav--scrolled .nav-shell {
+  background: linear-gradient(90deg, rgba(255,255,255,.82) 0px, rgba(255,255,255,.62) 110px, rgba(255,255,255,.34) 210px, rgba(255,255,255,.3) 100%);
+}
+[data-theme="light"] .nav--over-dark .nav-shell {
+  background: linear-gradient(90deg, rgba(255,255,255,.72) 0px, rgba(255,255,255,.5) 100px, rgba(255,255,255,.1) 210px, rgba(255,255,255,.07) 100%);
+}
+@media (max-width: 700px) {
+  [data-theme="light"] .nav-shell, [data-theme="light"] .nav--scrolled .nav-shell {
+    background: linear-gradient(90deg, rgba(255,255,255,.82) 0px, rgba(255,255,255,.62) 80px, rgba(255,255,255,.34) 160px, rgba(255,255,255,.3) 100%);
+  }
+  [data-theme="light"] .nav--over-dark .nav-shell {
+    background: linear-gradient(90deg, rgba(255,255,255,.72) 0px, rgba(255,255,255,.5) 75px, rgba(255,255,255,.1) 160px, rgba(255,255,255,.07) 100%);
+  }
+}

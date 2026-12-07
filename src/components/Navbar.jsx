@@ -37,9 +37,11 @@ export default function Navbar() {
   }, [open])
 
   const pillOn = hover ?? current
+  // pages open on a dark photo/video banner (except /admin) → white links on clear glass until scrolled
+  const overDark = !scrolled && !open && !pathname.startsWith('/admin')
 
   return (
-    <header className={`nav ${scrolled ? 'nav--scrolled' : ''}`}>
+    <header className={`nav ${scrolled ? 'nav--scrolled' : ''} ${overDark ? 'nav--over-dark' : ''}`}>
       <motion.div
         className="nav-shell"
         initial={{ y: -40, opacity: 0 }}
