@@ -38,7 +38,7 @@ Restart `npm run dev` after editing `.env`.
 
 ## 3. Uploading photos
 
-- Open **`/admin`** (there is also a small “Admin” link in the footer).
+- Open **`/admin`**.
 - Enter the password → pick a **category** (Surprise, Wedding, Saree, Pooja, Plates, Ceremony, Flowers) → optional caption → drop photos **or videos** (up to 100 MB each) → **Upload**.
 - Photos appear on the **Gallery** page (filterable), in the “Recent work” section of the home page, and the newest photo of each category automatically becomes that **service card’s cover image**.
 - New photos can take up to about 1 minute to appear because Cloudinary caches the list.

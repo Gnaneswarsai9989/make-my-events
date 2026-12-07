@@ -36,9 +36,9 @@ export default function Contact({ showTitle = true }) {
             <button className="btn btn-gold" type="submit">Send on WhatsApp →</button>
           </motion.form>
           <div className="contact-cards">
-            {BUSINESS.phones.map((p) => (
-              <TiltCard key={p} className="contact-card glass">
-                <span>📞</span><div><small>Call us</small><a href={`tel:${p}`}>{p}</a></div>
+            {BUSINESS.phones.map((p, i) => (
+              <TiltCard key={p} className={`contact-card glass ${i === 0 ? 'contact-card--main' : ''}`}>
+                <span>📞</span><div><small>{i === 0 ? 'Main line · Call / WhatsApp' : 'Alternate number'}</small><a href={`tel:${p}`}>{p}</a></div>
               </TiltCard>
             ))}
             <TiltCard className="contact-card glass">

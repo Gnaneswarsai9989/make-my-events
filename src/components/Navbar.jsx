@@ -46,12 +46,8 @@ export default function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ delay: 1.7, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
       >
-        <Link to="/" className="brand">
-          <img src="/logo.jpg" alt="" />
-          <span>
-            <b>Make My Events</b>
-            <small>{BUSINESS.city}</small>
-          </span>
+        <Link to="/" className="brand" aria-label="Make My Events — Home">
+          <img className="brand-logo" src="/logo-full-sm.webp" alt="Make My Events" width="480" height="178" />
         </Link>
 
         <nav className="nav-links" onMouseLeave={() => setHover(null)}>

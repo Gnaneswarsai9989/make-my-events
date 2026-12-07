@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { motion } from 'framer-motion'
 
 const KEY = 'mme_theme'
-const current = () => document.documentElement.dataset.theme || 'dark'
+const current = () => document.documentElement.dataset.theme || 'light'
 
 /** Glass pill switch: dark (midnight & gold) ↔ light (ivory & gold). Choice is remembered. */
 export default function ThemeToggle({ className = '' }) {
@@ -10,7 +10,7 @@ export default function ThemeToggle({ className = '' }) {
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#faf6ef' : '#0a0910')
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f7f5fb' : '#0a0910')
     try { localStorage.setItem(KEY, theme) } catch { /* ignore */ }
   }, [theme])
 

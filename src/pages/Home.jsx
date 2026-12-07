@@ -3,7 +3,7 @@ import Marquee from '../components/Marquee'
 import AboutIntro from '../components/AboutIntro'
 import Services from '../components/Services'
 import Showcase from '../components/Showcase'
-import Stats from '../components/Stats'
+import Process from '../components/Process'
 import WhyUs from '../components/WhyUs'
 import Testimonials from '../components/Testimonials'
 import CtaBand from '../components/CtaBand'
@@ -16,9 +16,9 @@ export default function Home() {
       <Hero />
       <Marquee />
       <AboutIntro />
-      <Services images={images} limit={6} showAll />
+      <div className="band"><Services images={images} limit={6} showAll /></div>
       <Showcase media={media} isStock={isStock} />
-      <Stats />
+      <div className="band"><Process /></div>
       <WhyUs />
       <Testimonials />
       <CtaBand />

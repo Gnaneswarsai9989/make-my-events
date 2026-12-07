@@ -8,7 +8,7 @@ export default function Loader() {
       transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
     >
       <motion.img
-        src="/logo.jpg"
+        src="/logo-full.webp"
         alt="Make My Events"
         className="loader-logo"
         initial={{ scale: 0.6, opacity: 0, rotateY: -90 }}

@@ -1,25 +1,26 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { CATEGORIES } from '../data'
 import SectionTitle from './SectionTitle'
 import Tabs from './Tabs'
-import GalleryGrid from './GalleryGrid'
+import MediaViews from './MediaViews'
 import Reveal from './Reveal'
 
-/** Home-page showcase: Films / Photographs tabs + category tabs */
+const MAX = 30 // newest items shown on the home page (all are on /gallery)
+
+/** Home-page showcase: premium display styles + Photos/Films filter */
 export default function Showcase({ media, isStock }) {
-  const [picked, setKind] = useState('video')
-  const [cat, setCat] = useState('all')
+  const [view, setView] = useState('curve')
+  const [kind, setKind] = useState('all')
 
   const films = media.filter((m) => m.type === 'video').length
   const photos = media.length - films
-  // fall back to whichever tab actually has content (e.g. only photos uploaded so far)
-  const kind = picked === 'video' && !films && photos ? 'image' : picked === 'image' && !photos && films ? 'video' : picked
-  const ofKind = useMemo(() => media.filter((m) => m.type === kind), [media, kind])
-  const cats = [{ id: 'all', label: 'All' }, ...CATEGORIES.filter((c) => ofKind.some((m) => m.category === c.id))]
-  const shown = cat === 'all' ? ofKind : ofKind.filter((m) => m.category === cat)
+  const shown = useMemo(() => (kind === 'all' ? media : media.filter((m) => m.type === kind)).slice(0, MAX), [media, kind])
 
-  const switchKind = (k) => { setKind(k); setCat('all') }
+  const kinds = [
+    { id: 'all', label: 'All', count: media.length },
+    ...(photos ? [{ id: 'image', label: 'Photographs', count: photos }] : []),
+    ...(films ? [{ id: 'video', label: 'Films', count: films }] : []),
+  ]
 
   return (
     <section className="section showcase" id="showcase">
@@ -29,26 +30,16 @@ export default function Showcase({ media, isStock }) {
           title="Moments, in <em>motion</em> & frame"
           sub={isStock ? 'A glimpse of the styles we create — décor films and photographs.' : 'Films and photographs straight from our recent events.'}
         />
-        <Reveal className="showcase-tabs">
-          <Tabs
-            group="kind"
-            size="lg"
-            value={kind}
-            onChange={switchKind}
-            tabs={[
-              { id: 'video', label: '▶ Films', count: films },
-              { id: 'image', label: '◈ Photographs', count: photos },
-            ]}
-          />
-          {cats.length > 2 && <Tabs group="show-cat" size="sm" value={cat} onChange={setCat} tabs={cats} className="tabs--scroll" />}
-        </Reveal>
-        {shown.length ? (
-          <GalleryGrid key={kind} images={shown} limit={kind === 'video' ? 6 : 9} variant={kind === 'video' ? 'films' : 'masonry'} />
-        ) : (
-          <p className="center muted">Nothing here yet — check back soon.</p>
-        )}
-        <Reveal className="center mt"><Link to="/gallery" className="btn btn-glass">Explore full gallery →</Link></Reveal>
       </div>
+      <Reveal className="container showcase-controls">
+        {kinds.length > 2 && <Tabs group="show-kind" size="sm" value={kind} onChange={setKind} tabs={kinds} />}
+      </Reveal>
+      <div className={view === 'curve' || view === 'reel' ? 'showcase-bleed' : 'container'}>
+        {shown.length
+          ? <MediaViews items={shown} view={view} onViewChange={setView} group="home" gridLimit={9} />
+          : <p className="center muted">Nothing here yet — check back soon.</p>}
+      </div>
+      <Reveal className="center mt"><Link to="/gallery" className="btn btn-glass">Explore full gallery →</Link></Reveal>
     </section>
   )
 }

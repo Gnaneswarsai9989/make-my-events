@@ -13,6 +13,7 @@ const videoPoster = (r, width = 900) => `${base()}/video/upload/so_1,f_jpg,q_aut
 function toMedia(r, type) {
   const media = {
     key: `${type}-${r.public_id}`,
+    publicId: r.public_id,
     type,
     caption: r.context?.custom?.caption || '',
     category: r.context?.custom?.category || 'other',
@@ -73,3 +74,27 @@ export function uploadMedia(file, { category, caption }, onProgress) {
     xhr.send(fd)
   })
 }
+
+/* ── Admin API (server-side functions in /api) ── */
+async function api(path, { body, password } = {}) {
+  let res
+  try {
+    res = await fetch(path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', ...(password ? { 'x-admin-password': password } : {}) },
+      body: JSON.stringify(body || {}),
+    })
+  } catch {
+    throw new Error('Server not reachable')
+  }
+  const data = await res.json().catch(() => ({}))
+  if (!res.ok) throw Object.assign(new Error(data.error || `Request failed (${res.status})`), { status: res.status })
+  return data
+}
+
+/** Verifies the admin password on the server (it is never stored in the website code) */
+export const adminLogin = (password) => api('/api/login', { body: { password } })
+
+/** Permanently deletes one uploaded photo/video */
+export const deleteMedia = (item, password) =>
+  api('/api/delete', { body: { publicId: item.publicId, type: item.type }, password })

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import useGallery from '../hooks/useGallery'
-import GalleryGrid from '../components/GalleryGrid'
+import MediaViews from '../components/MediaViews'
 import Tabs from '../components/Tabs'
 import { CATEGORIES } from '../data'
 import PageHeader from '../components/PageHeader'
@@ -10,6 +10,7 @@ export default function Gallery() {
   const { media, isStock, loading, error } = useGallery()
   const [kind, setKind] = useState('all')
   const [cat, setCat] = useState('all')
+  const [view, setView] = useState('grid')
 
   const ofKind = kind === 'all' ? media : media.filter((m) => m.type === kind)
   const filtered = cat === 'all' ? ofKind : ofKind.filter((m) => m.category === cat)
@@ -41,7 +42,7 @@ export default function Gallery() {
         </div>
 
         {loading ? <div className="spinner" />
-          : filtered.length ? <GalleryGrid images={filtered} />
+          : filtered.length ? <MediaViews items={filtered} view={view} onViewChange={setView} group="gal" />
           : <p className="center muted">Nothing in this category yet.</p>}
         {error && error !== 'not-configured' && !loading && isStock && (
           <p className="center muted tiny">Live gallery unavailable right now — showing featured visuals.</p>

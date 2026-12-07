@@ -8,10 +8,9 @@ export default function Footer() {
       <div className="footer-glow" />
       <div className="container footer-grid">
         <div>
-          <div className="brand brand--footer">
-            <img src="/logo.jpg" alt="" />
-            <span><b>Make My Events</b><small>{BUSINESS.city}</small></span>
-          </div>
+          <Link to="/" className="brand brand--footer" aria-label="Make My Events — Home">
+            <img className="brand-logo brand-logo--footer" src="/logo-full.webp" alt="Make My Events" width="1000" height="371" loading="lazy" />
+          </Link>
           <p className="muted">Wedding planning, surprise events, pooja decors, plate decorations, saree-function themes and flower jewellery — crafted with love in {BUSINESS.city}.</p>
           <p className="script">{BUSINESS.tagline}</p>
         </div>
@@ -41,7 +40,6 @@ export default function Footer() {
       </div>
       <div className="container footer-bottom">
         <span>© {new Date().getFullYear()} Make My Events, {BUSINESS.city}. All rights reserved.</span>
-        <Link to="/admin" className="admin-link">Admin</Link>
       </div>
     </footer>
   )
