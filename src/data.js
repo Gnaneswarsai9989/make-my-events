@@ -1,3 +1,5 @@
+import { SERVICE_PHOTOS, cldUrl } from './servicePhotos'
+
 // Categories double as Cloudinary gallery categories (admin uploads pick one of these ids)
 const px = (id) => (w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
 const pv = (path) => (w = 900) => `https://images.pexels.com/videos/${path}?auto=compress&cs=tinysrgb&w=${w}`
@@ -7,7 +9,7 @@ const pv = (path) => (w = 900) => `https://images.pexels.com/videos/${path}?auto
  * `image` is the default cover; the newest uploaded photo of a category replaces it automatically.
  * `featured: true` services appear in the stacked 3D cards on the home page.
  */
-export const SERVICES = [
+const SERVICE_LIST = [
   { id: 'wedding', icon: '💍', title: 'Wedding Decorations', tag: 'Signature', featured: true, image: px(13156145),
     blurb: 'Mandapams, stage backdrops, entrance arches and floral drapes designed around your story and traditions.' },
   { id: 'reception', icon: '🥂', title: 'Receptions', tag: 'Grandeur', featured: true, image: px(19439930),
@@ -43,6 +45,12 @@ export const SERVICES = [
   { id: 'beach', icon: '🌊', title: 'Beach Parties', tag: 'Destination', image: px(39797459),
     blurb: 'Seaside celebrations with breezy floral décor, lights and lounge seating.' },
 ]
+
+// use your own Cloudinary photos as each service's cover + reel (stock image only as a fallback)
+export const SERVICES = SERVICE_LIST.map((s) => {
+  const ids = SERVICE_PHOTOS[s.id] || []
+  return ids.length ? { ...s, image: (w) => cldUrl(ids[0], w), photos: ids } : { ...s, photos: [] }
+})
 
 export const CATEGORIES = SERVICES.map((s) => ({ id: s.id, label: s.title }))
 

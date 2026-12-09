@@ -1,8 +1,9 @@
 import { useMemo, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion'
+import { AnimatePresence, motion } from 'framer-motion'
 import { SERVICES } from '../data'
+import { cldUrl } from '../servicePhotos'
 import { STOCK_MEDIA } from '../media'
 import SectionTitle from './SectionTitle'
 import Lightbox from './Lightbox'
@@ -14,26 +15,22 @@ function photosFor(s, media) {
   const out = []
   const add = (m) => { if (m && !seen.has(m.key)) { seen.add(m.key); out.push(m) } }
   media.filter((m) => m.category === s.id).forEach(add)
-  STOCK_MEDIA.filter((m) => m.category === s.id).forEach(add)
-  add({ key: `cover-${s.id}`, type: 'image', category: s.id, caption: s.title, thumb: s.image, full: s.image(1800) })
+  s.photos.forEach((id) => add({ key: id, type: 'image', category: s.id, caption: s.title, thumb: (w) => cldUrl(id, w), full: cldUrl(id, 1800) }))
+  if (out.length < 3) STOCK_MEDIA.filter((m) => m.category === s.id).forEach(add)
+  if (!out.length) add({ key: `cover-${s.id}`, type: 'image', category: s.id, caption: s.title, thumb: s.image, full: s.image(1800) })
   return out
 }
 
 /**
  * Big elegant list of every service.
- * Hover (desktop): floating preview follows the cursor. Click: opens an auto-scrolling photo reel below the name.
+ * Click: opens an auto-scrolling photo reel below the name.
  */
 export default function ServiceNames({ covers = {}, media = [] }) {
   const [hover, setHover] = useState(null)
   const [open, setOpen] = useState(null)
-  const x = useMotionValue(0)
-  const y = useMotionValue(0)
-  const sx = useSpring(x, { stiffness: 220, damping: 24 })
-  const sy = useSpring(y, { stiffness: 220, damping: 24 })
-  const cur = hover !== open ? SERVICES.find((s) => s.id === hover) : null
 
   return (
-    <section className="section names" onMouseMove={(e) => { x.set(e.clientX); y.set(e.clientY) }}>
+    <section className="section names">
       <div className="container">
         <SectionTitle kicker="Premium Offerings" title="Exceptional <em>Experiences</em>" sub="Tap any service to see our work." />
       </div>
@@ -56,16 +53,6 @@ export default function ServiceNames({ covers = {}, media = [] }) {
           </motion.li>
         ))}
       </ul>
-      <AnimatePresence>
-        {cur && (
-          <motion.div className="names-preview" style={{ x: sx, y: sy }}
-            initial={{ opacity: 0, scale: 0.7, rotate: -8 }} animate={{ opacity: 1, scale: 1, rotate: -4 }} exit={{ opacity: 0, scale: 0.7 }}
-            transition={{ duration: 0.3 }}>
-            <img key={cur.id} src={covers[cur.id] || cur.image(520)} alt="" />
-            <span>{cur.tag}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
     </section>
   )
 }
