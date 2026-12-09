@@ -2,12 +2,12 @@ import { useEffect, useMemo, useRef } from 'react'
 
 /**
  * Endless auto-scrolling strip bent into a "U": cards near the edges turn inward and come closer.
- * Pauses on hover, can be dragged, click opens the item.
+ * Never stops: keeps gliding on hover and even while dragging (drag just nudges it). Click opens the item.
  */
-export default function CurvedStrip({ items, onOpen, speed = 42 }) {
+export default function CurvedStrip({ items, onOpen, speed = 42, reverse = false, className = '' }) {
   const wrap = useRef(null)
   const track = useRef(null)
-  const st = useRef({ x: 0, drag: null, moved: false, paused: false })
+  const st = useRef({ x: 0, drag: null, moved: false })
 
   // one "set" must be wide enough to fill the screen; two sets give a seamless loop
   const set = useMemo(() => {
@@ -32,7 +32,7 @@ export default function CurvedStrip({ items, onOpen, speed = 42 }) {
         const cardW = cards[0].offsetWidth
         const step = cards[1].offsetLeft - cards[0].offsetLeft
         const setW = step * set.length
-        if (!s.drag && !s.paused && !reduce) s.x -= (speed * dt) / 1000
+        if (!reduce) s.x -= ((reverse ? -1 : 1) * speed * dt) / 1000
         if (s.x <= -setW) s.x += setW
         if (s.x > 0) s.x -= setW
         el.style.transform = `translate3d(${s.x}px,0,0)`
@@ -51,16 +51,16 @@ export default function CurvedStrip({ items, onOpen, speed = 42 }) {
     }
     raf = requestAnimationFrame(tick)
     return () => cancelAnimationFrame(raf)
-  }, [set.length, speed])
+  }, [set.length, speed, reverse])
 
   const onDown = (e) => {
     const s = st.current
-    s.drag = { x0: e.clientX, sx: s.x }
+    s.drag = { x0: e.clientX, last: e.clientX }
     s.moved = false
     const move = (ev) => {
-      const dx = ev.clientX - s.drag.x0
-      if (Math.abs(dx) > 6) s.moved = true
-      s.x = s.drag.sx + dx
+      if (Math.abs(ev.clientX - s.drag.x0) > 6) s.moved = true
+      s.x += ev.clientX - s.drag.last // add the drag on top of the running auto-scroll
+      s.drag.last = ev.clientX
     }
     const up = () => {
       s.drag = null
@@ -73,11 +73,9 @@ export default function CurvedStrip({ items, onOpen, speed = 42 }) {
 
   return (
     <div
-      className="curve"
+      className={`curve ${className}`}
       ref={wrap}
       onPointerDown={onDown}
-      onMouseEnter={() => { st.current.paused = true }}
-      onMouseLeave={() => { st.current.paused = false }}
     >
       <div className="curve-track" ref={track}>
         {list.map((m, i) => (

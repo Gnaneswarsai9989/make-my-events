@@ -1,61 +1,57 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
-import { Link } from 'react-router-dom'
-import { BUSINESS, waLink } from '../config'
+import { BUSINESS, waLink, fmtPhone } from '../config'
 import { HERO_VIDEO } from '../media'
 
-const STATS = [
-  { n: '7', l: 'Event services' },
-  { n: '8+', l: 'Signature themes' },
-  { n: '100%', l: 'Custom designs' },
-  { n: '24/7', l: 'WhatsApp support' },
-]
 const ease = [0.22, 1, 0.36, 1]
-const up = (d) => ({ initial: { opacity: 0, y: 28 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 0.9, ease } })
+const up = (d) => ({ initial: { opacity: 0, y: 30 }, animate: { opacity: 1, y: 0 }, transition: { delay: d, duration: 1, ease } })
+
+/* soft floating petals — pure CSS 3D, very light */
+const PETALS = [
+  { l: '8%', t: '22%', s: 54, d: 0 }, { l: '86%', t: '14%', s: 70, d: 1.2 }, { l: '74%', t: '62%', s: 46, d: 2.1 },
+  { l: '16%', t: '70%', s: 38, d: 0.6 }, { l: '52%', t: '10%', s: 30, d: 1.8 }, { l: '92%', t: '80%', s: 34, d: 2.8 },
+  { l: '34%', t: '84%', s: 26, d: 3.2 },
+]
 
 export default function Hero() {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
-  const y = useTransform(scrollYProgress, [0, 1], [0, 120])
+  const y = useTransform(scrollYProgress, [0, 1], [0, 140])
+  const fade = useTransform(scrollYProgress, [0, 0.7], [1, 0])
+  const petalsY = useTransform(scrollYProgress, [0, 1], [0, -220])
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1.12])
 
   return (
     <section className="hero" ref={ref}>
       <motion.div className="hero-media" style={{ scale }}>
-        <video className="hero-video" src={HERO_VIDEO.src} poster={HERO_VIDEO.poster} autoPlay muted loop playsInline preload="auto" />
+        <video src={HERO_VIDEO.src} poster={HERO_VIDEO.poster} autoPlay muted loop playsInline preload="auto" />
       </motion.div>
       <div className="hero-veil" />
-
-      <motion.div className="container hero-inner" style={{ y }}>
-        <div className="hero-copy">
-          <motion.span className="eyebrow" {...up(1.8)}><i /> Event planners & decorators · {BUSINESS.city}</motion.span>
-          <motion.h1 className="hero-title" {...up(1.9)}>
-            Design. <span className="gold-text">Celebrate.</span><br />Cherish.
-          </motion.h1>
-          <motion.p className="hero-sub" {...up(2.05)}>
-            Weddings, surprise celebrations, pooja décor, plate decorations and theme-based
-            saree-function alankaram — designed, decorated and delivered by one dedicated team.
-          </motion.p>
-          <motion.div className="hero-cta" {...up(2.2)}>
-            <a href={waLink()} target="_blank" rel="noreferrer" className="btn btn-gold">Plan My Event</a>
-            <Link to="/services" className="btn btn-glass">Explore Services</Link>
-          </motion.div>
-          <motion.a className="hero-call" href={`tel:${BUSINESS.phones[0]}`} {...up(2.35)}>
-            <span className="hc-icon" aria-hidden>
-              <svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z" /></svg>
-            </span>
-            <span><small>Call or WhatsApp</small><b>+91 {BUSINESS.phones[0].replace(/(\d{5})(\d{5})/, '$1 $2')}</b></span>
-          </motion.a>
-        </div>
+      <motion.div className="petals" style={{ y: petalsY }} aria-hidden>
+        {PETALS.map((p, i) => (
+          <i key={i} style={{ left: p.l, top: p.t, width: p.s, height: p.s, animationDelay: `${p.d}s` }} />
+        ))}
       </motion.div>
 
-      <motion.div className="container hero-stats-wrap" {...up(2.5)}>
-        <ul className="hero-stats">
-          {STATS.map((s) => (
-            <li key={s.l}><b>{s.n}</b><span>{s.l}</span></li>
+      <motion.div className="container hero-content" style={{ y, opacity: fade }}>
+        <motion.span className="hero-kicker" {...up(1.3)}>Event Planners & Decorators · {BUSINESS.city}</motion.span>
+        <motion.h1 className="hero-title" {...up(1.4)}>
+          Design. Celebrate.<br /><em>Cherish Forever.</em>
+        </motion.h1>
+        <motion.p className="hero-sub" {...up(1.55)}>
+          Weddings, receptions, sangeeth, haldi, saree functions and every celebration in between —
+          designed, decorated and delivered by one dedicated team.
+        </motion.p>
+        <motion.div className="hero-cta" {...up(1.7)}>
+          <a href={waLink()} target="_blank" rel="noreferrer" className="btn btn-gold">Plan Your Event</a>
+        </motion.div>
+        <motion.p className="hero-call" {...up(1.8)}>
+          or call {BUSINESS.callPhones.map((p, i) => (
+            <span key={p}>{i > 0 && ' · '}<a href={`tel:+91${p}`}><b>+91 {fmtPhone(p)}</b></a></span>
           ))}
-        </ul>
+        </motion.p>
       </motion.div>
+      <motion.span className="hero-line" aria-hidden initial={{ scaleY: 0 }} animate={{ scaleY: 1 }} transition={{ delay: 2, duration: 1 }} />
     </section>
   )
 }

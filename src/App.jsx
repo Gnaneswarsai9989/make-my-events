@@ -1,18 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Routes, Route, useLocation } from 'react-router-dom'
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import Loader from './components/Loader'
 import ScrollProgress from './components/ScrollProgress'
 import WhatsAppFab from './components/WhatsAppFab'
-import CursorGlow from './components/CursorGlow'
 import Home from './pages/Home'
 import Gallery from './pages/Gallery'
 import About from './pages/About'
 import ServicesPage from './pages/ServicesPage'
-import Surprises from './pages/Surprises'
-import Themes from './pages/Themes'
 import ContactPage from './pages/ContactPage'
 import Admin from './pages/Admin'
 
@@ -33,7 +30,7 @@ export default function App() {
   const isAdmin = location.pathname.startsWith('/admin')
 
   useEffect(() => {
-    const t = setTimeout(() => setBooting(false), 1700)
+    const t = setTimeout(() => setBooting(false), 1100)
     return () => clearTimeout(t)
   }, [])
 
@@ -45,15 +42,14 @@ export default function App() {
     <>
       <AnimatePresence>{booting && <Loader key="loader" />}</AnimatePresence>
       <ScrollProgress />
-      <CursorGlow />
       <Navbar />
       <AnimatePresence mode="wait">
         <Routes location={location} key={location.pathname}>
           <Route path="/" element={<Page><Home /></Page>} />
           <Route path="/about" element={<Page><About /></Page>} />
           <Route path="/services" element={<Page><ServicesPage /></Page>} />
-          <Route path="/surprises" element={<Page><Surprises /></Page>} />
-          <Route path="/themes" element={<Page><Themes /></Page>} />
+          <Route path="/surprises" element={<Navigate to="/services#surprise" replace />} />
+          <Route path="/themes" element={<Navigate to="/services#themes" replace />} />
           <Route path="/gallery" element={<Page><Gallery /></Page>} />
           <Route path="/contact" element={<Page><ContactPage /></Page>} />
           <Route path="/admin" element={<Page><Admin /></Page>} />

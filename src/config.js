@@ -5,7 +5,9 @@ export const BUSINESS = {
   owner: 'Krishna Chaitanya',
   tagline: 'Design. Celebrate. Cherish.',
   phones: ['9966226698', '9393844444', '9396899999'], // first = main number
+  callPhones: ['9966226698', '9393844444'], // shown on every Call button
   whatsapp: '919966226698', // country code + number, no "+"
+  whatsapps: ['9966226698', '9393844444'], // shown on the floating WhatsApp buttons
   instagram: 'https://www.instagram.com/makemyeventsguntur/',
   instagramHandle: '@makemyeventsguntur',
   area: 'Guntur, Andhra Pradesh',
@@ -23,5 +25,8 @@ export const CLOUDINARY = {
 export const isCloudinaryReady = () =>
   CLOUDINARY.cloudName && CLOUDINARY.cloudName !== 'your_cloud_name'
 
-export const waLink = (text = 'Hi Make My Events! I would like to plan an event.') =>
-  `https://wa.me/${BUSINESS.whatsapp}?text=${encodeURIComponent(text)}`
+export const waLink = (text = 'Hi Make My Events! I would like to plan an event.', number = BUSINESS.whatsapp) =>
+  `https://wa.me/${number.length === 10 ? '91' + number : number}?text=${encodeURIComponent(text)}`
+
+/** 9966226698 -> 99662 26698 */
+export const fmtPhone = (p) => p.replace(/(\d{5})(\d{5})/, '$1 $2')

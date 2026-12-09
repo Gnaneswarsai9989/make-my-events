@@ -1,83 +1,50 @@
 // Categories double as Cloudinary gallery categories (admin uploads pick one of these ids)
-export const CATEGORIES = [
-  { id: 'surprise', label: 'Surprise Events' },
-  { id: 'wedding', label: 'Weddings' },
-  { id: 'saree', label: 'Saree Functions' },
-  { id: 'pooja', label: 'Pooja Decors' },
-  { id: 'plates', label: 'Plate Decorations' },
-  { id: 'ceremony', label: 'Ceremonies' },
-  { id: 'flowers', label: 'Flower Jewellery' },
+const px = (id) => (w = 900) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=${w}`
+const pv = (path) => (w = 900) => `https://images.pexels.com/videos/${path}?auto=compress&cs=tinysrgb&w=${w}`
+
+/**
+ * Services — also used as the gallery/upload categories (admin uploads pick one of these ids).
+ * `image` is the default cover; the newest uploaded photo of a category replaces it automatically.
+ * `featured: true` services appear in the stacked 3D cards on the home page.
+ */
+export const SERVICES = [
+  { id: 'wedding', icon: '💍', title: 'Wedding Decorations', tag: 'Signature', featured: true, image: px(13156145),
+    blurb: 'Mandapams, stage backdrops, entrance arches and floral drapes designed around your story and traditions.' },
+  { id: 'reception', icon: '🥂', title: 'Receptions', tag: 'Grandeur', featured: true, image: px(19439930),
+    blurb: 'Elegant reception stages, lighting and guest spaces that set the tone for an unforgettable evening.' },
+  { id: 'sangeeth', icon: '🎶', title: 'Sangeeth Parties', tag: 'Celebration', featured: true, image: px(33914531),
+    blurb: 'Vibrant stages, dance floors and lighting for a night of music, dance and family fun.' },
+  { id: 'canopy', icon: '⛺', title: 'Canopy Decorations', tag: 'Ambience', image: px(33485973),
+    blurb: 'Floral canopies and draped mandap ceilings that frame every ritual beautifully.' },
+  { id: 'birthday', icon: '🎂', title: 'Birthday Event Parties', tag: 'Joy', image: px(16220888),
+    blurb: 'Themed birthday set-ups — balloon décor, cake tables, backdrops and photo corners.' },
+  { id: 'haldi', icon: '🌼', title: 'Haldi Decors', tag: 'Tradition', featured: true, image: px(37331187),
+    blurb: 'Sunny marigold-and-yellow set-ups with swings, props and playful photo spots.' },
+  { id: 'babyshower', icon: '🍼', title: 'Baby Showers', tag: 'Tender', image: px(32355099),
+    blurb: 'Soft, joyful décor for seemantham and baby showers — themed backdrops and games corners.' },
+  { id: 'saree', icon: '🥻', title: 'Saree Functions', tag: 'Heritage', featured: true, image: px(39820649),
+    blurb: 'Theme-based alankaram for half-saree and saree ceremonies — from royal palace to floral garden.' },
+  { id: 'pooja', icon: '🪔', title: 'Pooja Decors', tag: 'Devotion', image: px(37650548),
+    blurb: 'Serene traditional set-ups for vratams, gruhapravesam and festival poojas.' },
+  { id: 'surprise', icon: '🎁', title: 'Surprise Events', tag: 'Secret', image: px(3394219),
+    blurb: 'Birthday, anniversary and proposal surprises — planned quietly, revealed beautifully.' },
+  { id: 'ceremony', icon: '✨', title: 'All Types of Ceremonies', tag: 'Every Occasion', image: px(11255470),
+    blurb: 'Naming, cradle, annaprasana, upanayanam and more — each ceremony styled with care.' },
+  { id: 'corporate', icon: '🏢', title: 'Corporate Events', tag: 'Custom Installations', featured: true, image: pv('4286576/pexels-photo-4286576.jpeg'),
+    blurb: 'Launches, conferences and brand events with custom stage builds and installations.' },
+  { id: 'royal', icon: '👑', title: 'Royal Entries', tag: 'Grand Entrance', featured: true, image: px(26559592),
+    blurb: 'Show-stopping bride and groom entries — floral pathways, effects and grand reveals.' },
+  { id: 'catering', icon: '🍽️', title: 'Catering', tag: 'Taste', image: px(38697701),
+    blurb: 'Delicious menus and elegant food presentation arranged for your guests.' },
+  { id: 'photography', icon: '📸', title: 'Photography', tag: 'Memories', image: px(28941551),
+    blurb: 'Candid and traditional photography that captures every moment of your celebration.' },
+  { id: 'engagement', icon: '💞', title: 'Engagements', tag: 'Promise', image: px(38147801),
+    blurb: 'Ring ceremony stages, decorated trays and intimate floral set-ups for your engagement.' },
+  { id: 'beach', icon: '🌊', title: 'Beach Parties', tag: 'Destination', image: px(39797459),
+    blurb: 'Seaside celebrations with breezy floral décor, lights and lounge seating.' },
 ]
 
-export const SERVICES = [
-  {
-    id: 'surprise',
-    isNew: true,
-    icon: '🎁',
-    title: 'Surprise Events',
-    telugu: 'సర్‌ప్రైజ్ ఈవెంట్స్',
-    blurb:
-      'Birthday surprises, anniversary reveals, proposals and midnight celebrations — planned quietly, revealed beautifully.',
-    points: ['Birthday & midnight surprises', 'Anniversary room & car decor', 'Proposal set-ups', 'Baby shower & welcome-home'],
-    hue: '#e0559b',
-  },
-  {
-    id: 'wedding',
-    icon: '💍',
-    title: 'Weddings',
-    telugu: 'పెళ్లి వేడుకలు',
-    blurb: 'Mandapams, stage décor, entrance arches and floral drapes designed around your story and tradition.',
-    points: ['Mandapam & stage design', 'Pellikoothuru / Pellikoduku', 'Haldi & Mehendi', 'Reception backdrops'],
-    hue: '#c9a24d',
-  },
-  {
-    id: 'saree',
-    icon: '🥻',
-    title: 'Saree Function Themes',
-    telugu: 'ఓణీల వేడుక అలంకారాలు',
-    blurb: 'Every type of theme-based alankaram for half-saree and saree ceremonies — from royal palace to floral garden.',
-    points: ['Theme-based backdrops', 'Swing (uyyala) décor', 'Photo-booth corners', 'Entrance & aisle styling'],
-    hue: '#9b4dca',
-  },
-  {
-    id: 'pooja',
-    isNew: true,
-    icon: '🪔',
-    title: 'Pooja Decors',
-    telugu: 'పూజా అలంకరణ',
-    blurb: 'Serene, traditional set-ups for Vratams, Satyanarayana pooja, Gruhapravesam and festival poojas.',
-    points: ['Mandapam & peetam décor', 'Flower torans & garlands', 'Diya & rangoli styling', 'Festival home décor'],
-    hue: '#f0a23b',
-  },
-  {
-    id: 'plates',
-    isNew: true,
-    icon: '🌸',
-    title: 'Plate Decorations',
-    telugu: 'పళ్లెం అలంకరణ',
-    blurb: 'Hand-decorated plates for every ceremony — saree plates, sare plates, aarti thalis, seer & engagement trays.',
-    points: ['Saare / seer plates', 'Aarti & haldi thalis', 'Engagement ring trays', 'Return-gift platters'],
-    hue: '#e86f5a',
-  },
-  {
-    id: 'ceremony',
-    icon: '✨',
-    title: 'Ceremonies',
-    telugu: 'శుభకార్యాలు',
-    blurb: 'Naming ceremony, cradle ceremony, annaprasana, upanayanam, housewarming — each styled with care.',
-    points: ['Barasala / Naming', 'Annaprasana', 'Gruhapravesam', 'Seemantham'],
-    hue: '#5a8de8',
-  },
-  {
-    id: 'flowers',
-    icon: '💐',
-    title: 'Flower Jewellery',
-    telugu: 'పూల నగలు',
-    blurb: 'Fresh-flower jadas, haarams, bangles and hair accessories crafted for brides and ceremonies.',
-    points: ['Poola jada', 'Floral haarams', 'Flower bangles & vaddanam', 'Bridal hair styling'],
-    hue: '#4dbf8f',
-  },
-]
+export const CATEGORIES = SERVICES.map((s) => ({ id: s.id, label: s.title }))
 
 export const SAREE_THEMES = [
   { name: 'Royal Palace', mood: 'Gold drapes, chandeliers and grand pillars', colors: ['#3b0f4f', '#c9a24d', '#f6e7c1'] },
@@ -88,15 +55,6 @@ export const SAREE_THEMES = [
   { name: 'Lotus Serenity', mood: 'Lotus motifs, water urli and soft pinks', colors: ['#ec4899', '#fdf2f8', '#65a30d'] },
   { name: 'Mughal Night', mood: 'Arches, lanterns and jewel-toned fabrics', colors: ['#7f1d1d', '#d4a857', '#1e1b4b'] },
   { name: 'Butterfly Fairy', mood: 'Whimsical butterflies, swings and blush tones', colors: ['#f9a8d4', '#c4b5fd', '#fef3c7'] },
-]
-
-export const SURPRISE_IDEAS = [
-  { t: 'Midnight Birthday', d: 'Balloon ceiling, neon name, cake table & countdown reveal' },
-  { t: 'Anniversary Room', d: 'Rose-petal pathway, candles, photo wall & memory lane' },
-  { t: 'Car Boot Surprise', d: 'Balloons, lights and gifts packed into the trunk' },
-  { t: 'Proposal Set-up', d: '“Will you marry me” letters, floral arch & candle aisle' },
-  { t: 'Baby Shower', d: 'Themed backdrop, games corner and welcome hamper' },
-  { t: 'Welcome Home', d: 'Door décor, banners and balloons for loved ones' },
 ]
 
 export const PROCESS = [
@@ -112,7 +70,7 @@ export const catLabel = (id) => CATEGORIES.find((c) => c.id === id)?.label || 'E
 
 export const ABOUT = {
   intro:
-    'Make My Events is a Guntur-based event planning and decoration studio. We design and set up weddings, surprise celebrations, pooja décor, plate decorations, saree-function themes and fresh-flower jewellery — handling every detail so families can simply enjoy the day.',
+    'Make My Events is a Guntur-based event planning and decoration studio. From weddings, receptions and sangeeth nights to haldi, saree functions, poojas, corporate events and beach parties — we design, decorate and deliver every detail so families can simply enjoy the day.',
   story: [
     'Every celebration in our culture carries meaning — the colours, the flowers, the rituals and the people gathered around them. We started Make My Events to give those moments the care and design they deserve.',
     'From a quiet midnight birthday surprise to a full wedding mandapam, our team plans the concept, sources fresh flowers and props, builds the set-up on site and clears up afterwards. You share the idea; we deliver the experience.',
@@ -128,7 +86,7 @@ export const VALUES = [
 ]
 
 export const WHY_US = [
-  { n: '01', t: 'One team, every occasion', d: 'Weddings, surprises, poojas, saree functions, plates and flower jewellery — all under one roof.' },
+  { n: '01', t: 'One team, every occasion', d: 'Décor, royal entries, catering and photography — 17 services under one roof.' },
   { n: '02', t: 'Custom, never copy-paste', d: 'Themes are adapted to your venue, budget and family traditions.' },
   { n: '03', t: 'Transparent planning', d: 'Clear quotes and a shared plan before work begins — no surprises except the ones you ordered.' },
   { n: '04', t: 'Local expertise', d: 'Based in Guntur, we know local venues, vendors and the rituals that matter.' },
@@ -141,13 +99,6 @@ export const THEME_INCLUDES = [
   { t: 'Photo corners', d: 'Selfie and family photo spots matched to the theme.' },
   { t: 'Ritual plates', d: 'Decorated saare / seer plates and aarti thalis on request.' },
   { t: 'Flower jewellery', d: 'Fresh-flower jada and haarams for the guest of honour.' },
-]
-
-export const SURPRISE_STEPS = [
-  { n: '01', t: 'Tell us secretly', d: 'Share the person, occasion, date and location on WhatsApp.' },
-  { n: '02', t: 'Pick the concept', d: 'Choose a set-up — balloons, candles, flowers, photo wall, cake table.' },
-  { n: '03', t: 'We set it up', d: 'Our team decorates quietly while you keep them away.' },
-  { n: '04', t: 'The reveal', d: 'You bring them in — we step out just before the big moment.' },
 ]
 
 export const FAQS = [

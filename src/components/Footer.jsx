@@ -11,19 +11,19 @@ export default function Footer() {
           <Link to="/" className="brand brand--footer" aria-label="Make My Events — Home">
             <img className="brand-logo brand-logo--footer" src="/logo-full.webp" alt="Make My Events" width="1000" height="371" loading="lazy" />
           </Link>
-          <p className="muted">Wedding planning, surprise events, pooja decors, plate decorations, saree-function themes and flower jewellery — crafted with love in {BUSINESS.city}.</p>
+          <p className="muted">Weddings, receptions, sangeeth, haldi, saree functions, poojas, corporate events and more — crafted with love in {BUSINESS.city}.</p>
           <p className="script">{BUSINESS.tagline}</p>
         </div>
         <div>
           <h4>Services</h4>
-          <ul>{SERVICES.map((s) => <li key={s.id}><Link to="/services">{s.title}</Link></li>)}</ul>
+          <ul>{SERVICES.slice(0, 9).map((s) => <li key={s.id}><Link to={`/services#${s.id}`}>{s.title}</Link></li>)}<li><Link to="/services">+ {SERVICES.length - 9} more →</Link></li></ul>
         </div>
         <div>
           <h4>Company</h4>
           <ul>
             <li><Link to="/about">About us</Link></li>
-            <li><Link to="/surprises">Surprise events</Link></li>
-            <li><Link to="/themes">Saree themes</Link></li>
+            <li><Link to="/services">Services</Link></li>
+            <li><Link to="/services#themes">Saree themes</Link></li>
             <li><Link to="/gallery">Gallery</Link></li>
             <li><Link to="/contact">Contact & FAQ</Link></li>
           </ul>

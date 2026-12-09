@@ -33,5 +33,8 @@ export default function useGallery() {
 
   useEffect(() => { load() }, [load])
   const isStock = !images.length
-  return { images, media: isStock ? STOCK_MEDIA : images, isStock, loading, error, reload: load }
+  // newest uploaded photo of each category → that service's cover image
+  const covers = {}
+  for (const m of images) if (m.type === 'image' && !covers[m.category]) covers[m.category] = m.thumb(1000)
+  return { images, media: isStock ? STOCK_MEDIA : images, isStock, covers, loading, error, reload: load }
 }

@@ -37,8 +37,8 @@ export default function Contact({ showTitle = true }) {
           </motion.form>
           <div className="contact-cards">
             {BUSINESS.phones.map((p, i) => (
-              <TiltCard key={p} className={`contact-card glass ${i === 0 ? 'contact-card--main' : ''}`}>
-                <span>📞</span><div><small>{i === 0 ? 'Main line · Call / WhatsApp' : 'Alternate number'}</small><a href={`tel:${p}`}>{p}</a></div>
+              <TiltCard key={p} className={`contact-card glass ${i < 2 ? 'contact-card--main' : ''}`}>
+                <span>📞</span><div><small>{i === 0 ? 'Main line · Call / WhatsApp' : i === 1 ? 'Main line · Call' : 'Alternate number'}</small><a href={`tel:${p}`}>{p}</a></div>
               </TiltCard>
             ))}
             <TiltCard className="contact-card glass">

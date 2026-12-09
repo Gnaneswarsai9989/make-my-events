@@ -20,7 +20,7 @@ export default function Values() {
         </Reveal>
         <Reveal className="about-media" delay={0.1}>
           <img className="am-main" src={SERVICE_COVERS.saree(900)} alt="Saree function stage" loading="lazy" />
-          <img className="am-sub" src={SERVICE_COVERS.flowers(600)} alt="Bridal flower jewellery" loading="lazy" />
+          <img className="am-sub" src={SERVICE_COVERS.photography(600)} alt="Bridal portrait" loading="lazy" />
         </Reveal>
       </div>
       <div className="container values-grid">

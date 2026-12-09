@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { BUSINESS, waLink } from '../config'
+import CallButtons from './CallButtons'
 import Reveal from './Reveal'
 
 export default function CtaBand({
@@ -15,8 +15,7 @@ export default function CtaBand({
             <p>{sub}</p>
           </div>
           <div className="cta-actions">
-            <a href={waLink()} target="_blank" rel="noreferrer" className="btn btn-gold">WhatsApp Us</a>
-            <a href={`tel:${BUSINESS.phones[0]}`} className="btn btn-glass">Call {BUSINESS.phones[0]}</a>
+            <CallButtons />
             <Link to="/contact" className="link-arrow">Enquiry form <span>→</span></Link>
           </div>
         </div>
