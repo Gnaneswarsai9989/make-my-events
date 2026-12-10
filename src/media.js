@@ -19,8 +19,8 @@ const V = (id, file, posterPath, category, caption) => ({
 })
 
 export const HERO_VIDEO = {
-  src: vfile('36545927/15496412_1280_720_50fps.mp4'),
-  poster: poster('36545927/aesthetic-interior-artistic-decoration-decoration-interior-36545927.jpeg')(1600),
+  src: vfile('31501490/13430894_1280_720_60fps.mp4'),
+  poster: poster('31501490/event-marquee-wedding-31501490.jpeg')(1600),
 }
 
 export const SURPRISE_VIDEO = V('34484887', '14612596_1280_720_24fps.mp4', '4k-background-balloon-balloon-bouquet-beautiful-butterfly-34484887.jpeg', 'surprise', 'Balloon bouquet styling')
@@ -30,7 +30,6 @@ export const STOCK_VIDEOS = [
   V('35222226', '14921688_1280_720_50fps.mp4', 'asian-wedding-bud-hindu-wedding-indian-tradition-35222226.jpeg', 'wedding', 'Lotus mandapam décor'),
   V('34865384', '14775478_1280_720_60fps.mp4', '4k-4k-background-4k-footage-aesthetic-34865384.jpeg', 'pooja', 'Diya & flower arrangement'),
   SURPRISE_VIDEO,
-  V('36545840', '15496390_1280_720_50fps.mp4', 'aesthetic-interior-artistic-decoration-decoration-interior-36545840.jpeg', 'wedding', 'Reception stage set-up'),
   V('35300404', '14956195_1280_720_50fps.mp4', 'decoration-flower-decoration-indian-indian-tradition-35300404.jpeg', 'pooja', 'Traditional oil-lamp décor'),
   V('11122323', '11122323-hd_1280_720_25fps.mp4', 'pexels-photo-11122323.jpeg', 'photography', 'Bridal jewellery & henna'),
   V('37771539', '16020998_1280_720_50fps.mp4', 'hindu-wedding-indian-tradition-indian-wedding-south-indian-37771539.jpeg', 'ceremony', 'South Indian ritual setting'),

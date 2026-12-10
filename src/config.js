@@ -4,7 +4,7 @@ export const BUSINESS = {
   city: 'Guntur',
   owner: 'Krishna Chaitanya',
   tagline: 'Design. Celebrate. Cherish.',
-  phones: ['9966226698', '9393844444', '9396899999'], // first = main number
+  phones: ['9966226698', '9393844444'], // first = main number
   callPhones: ['9966226698', '9393844444'], // shown on every Call button
   whatsapp: '919966226698', // country code + number, no "+"
   whatsapps: ['9966226698', '9393844444'], // shown on the floating WhatsApp buttons

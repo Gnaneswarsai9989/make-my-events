@@ -640,3 +640,41 @@ html, body { overflow-x: clip; }
 .wa-stack .wa-fab { padding: 5px; border-radius: 16px; gap: 0; }
 .wa-stack .wa-ico { width: 40px; height: 40px; border-radius: 12px; }
 @media (max-width: 640px) { .wa-stack .wa-fab { padding: 4px; } .wa-stack .wa-ico { width: 38px; height: 38px; } .footer { padding-bottom: 130px; } }
+
+/* ── Specialised services: horizontal 3D deck (pinned while scrolling) ── */
+.hstack { padding: 0 !important; }
+.hstack-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-top: 70px; overflow: hidden; perspective: 1600px; }
+.hstack .section-title { margin-bottom: clamp(18px, 3vh, 34px); }
+.hstack-deck { position: relative; height: min(60vh, 470px); width: min(1000px, 90vw); margin: 0 auto; transform-style: preserve-3d; }
+.hcard-slot { position: absolute; inset: 0; will-change: transform; transform-origin: left center; }
+.hstack .stack-card { height: 100%; min-height: 0; max-width: none; transform-origin: left center; }
+.hstack-progress { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: clamp(18px, 3vh, 30px); font-family: var(--ff-display); font-style: italic; color: var(--muted); }
+.hstack-dots { display: flex; gap: 8px; }
+.hstack-dots i { width: 8px; height: 8px; border-radius: 8px; background: rgba(162,79,192,.22); transition: width .5s var(--ease), background .5s; }
+.hstack-dots i.on { width: 30px; background: var(--grad); }
+@media (max-width: 1024px) {
+  .hstack .stack-card { grid-template-columns: 1fr; grid-template-rows: 46% 1fr; }
+  .hstack .sc-media { height: auto; }
+}
+@media (max-width: 640px) {
+  .hstack-sticky { padding-top: 64px; }
+  .hstack .section-title h2 { font-size: 2.1rem; margin-bottom: 0; }
+  .hstack-deck { height: min(64vh, 520px); width: 88vw; }
+  .hstack .sc-body { padding: 20px 20px 18px; }
+  .hstack .sc-body p { font-size: .88rem; }
+}
+
+/* ── Bigger films ── */
+.film-card { height: clamp(320px, 62vh, 620px); border-radius: 26px; }
+@media (max-width: 640px) { .film-card { height: auto; width: 90vw; } .film-card--tall { width: 72vw; } }
+@media (max-width: 640px) { .film-card, .film-card--tall { width: 82vw; height: auto; aspect-ratio: 4 / 5; } }
+
+/* deck: swipeable sideways while vertical scrolling still works */
+.hstack-deck { touch-action: pan-y; cursor: grab; user-select: none; -webkit-user-select: none; }
+.hstack-deck:active { cursor: grabbing; }
+.hstack-deck img { -webkit-user-drag: none; pointer-events: none; }
+.hstack-dots button { width: 8px; height: 8px; padding: 0; border: 0; border-radius: 8px; cursor: pointer; background: rgba(162,79,192,.22); transition: width .5s var(--ease), background .5s; }
+.hstack-dots button.on { width: 30px; background: var(--grad); }
+.hstack-arrow { width: 38px; height: 38px; border-radius: 12px; border: 1px solid rgba(162,79,192,.22); background: rgba(255,255,255,.75); color: var(--primary); font-size: 1rem; cursor: pointer;
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: var(--shadow-sm); transition: transform .3s, background .3s; }
+.hstack-arrow:hover { transform: translateY(-2px); background: #fff; }
